@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+case "$1" in
+    remove)
+        systemctl daemon-reload
+        ;;
+    purge)
+        systemctl daemon-reload
+        rm -rf /etc/llmnr
+        ;;
+esac
+exit 0

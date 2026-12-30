@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+case "$1" in
+    remove|upgrade|deconfigure)
+        systemctl disable --now llmnrd.service || true
+        ;;
+esac
+exit 0

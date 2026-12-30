@@ -1,0 +1,9 @@
+Package: llmnrd
+Version: 1.0.0
+Architecture: amd64
+Maintainer: Julio Garroz <jcgr@protonmail.com>
+Section: net
+Priority: optional
+Depends: systemd
+Description: LLMNR responder (RFC 4795)
+ Link-Local Multicast Name Resolution daemon for GNU/Linux.

@@ -1,0 +1,13 @@
+[Unit]
+Description=LLMNR Server (RFC 4795)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/llmnrd
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

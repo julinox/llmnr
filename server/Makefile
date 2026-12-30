@@ -9,18 +9,9 @@
 
 CC := gcc
 EXEC := llmnrd
-
 CFLAGS := -g -c -Wall -Wextra
-LFLAGS := -pthread -Wall -Wextra -o
-
-#####################################################################
-# Tar variables                                                     #
-#####################################################################
-
-TARFILE := responder.tar.gz
-INSTALLFILE := .install.sh
-SCRIPTFILE := .llmnr.sh
-MAKEFILE := Makefile
+LFLAGS := -static -pthread -Wall -Wextra -o
+.DEFAULT_GOAL := release
 
 #####################################################################
 # Dependency generation variables                                   #
@@ -75,34 +66,20 @@ $(EXEC): $(OBJS)
 
 %.d: ;
 
-install:
-	@./$(INSTALLFILE)
-
 -include $(patsubst %,$(DEPENDENCYDIR)/%.d,$(basename $(SRC)))
 
 #####################################################################
 # Phony rules                                                       #
 #####################################################################
 
-.PHONY: clean cleanall tar dummy
+.PHONY: release build clean
+
+release: $(EXEC)
+	@rm -f $(OBJS)
+	@rm -rf $(DEPENDENCYDIR)
+
+build: $(EXEC)
 
 clean:
-	@rm -f $(OBJS)
-
-cleanall:
-	@rm -f $(OBJS) $(EXEC) $(DBGEXEC) $(TARFILE)
-
-tar: $(SRC) $(SRCEXXTRA) $(INCLUDE) $(INSTALLFILE) \
-     $(SCRIPTFILE) $(MAKEFILE)
-	@tar cvfz $(TARFILE) $?
-
-dummy:
-	@$(CC) -o $(EXEC) -Wall -Wextra -pthread \
-        src/llmnr_responder.c src/llmnr_names.c \
-        src/llmnr_net_interface.c src/llmnr_rr.c \
-        src/llmnr_conflict_list.c src/llmnr_syslog.c \
-        src/llmnr_responder_s1.c src/llmnr_responder_s2.c \
-        src/llmnr_sockets.c src/llmnr_packet.c \
-        src/llmnr_signals.c src/llmnr_conflict.c \
-        src/llmnr_print.c src/llmnr_utils.c \
-        src/llmnr_str_list.c
+	@rm -f $(OBJS) $(EXEC)
+	@rm -rf $(DEPENDENCYDIR)

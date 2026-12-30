@@ -31,8 +31,8 @@ PUBLIC int main(void)
         RRLIST *rList;
         CONFLICT *conflicts;
 
-        daemon(0,0);
-        setStream("~/salida.txt");
+        //daemon(0,0);
+        //setStream("~/salida.txt");
         startLog();
         names = nameListHead();
         ifaces = NetIfListHead();

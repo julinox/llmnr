@@ -127,7 +127,7 @@ PRIVATE void start()
         fillAAAARecord();
         remLoopback(Ifaces);
         fillSoaRR();
-        createPidFile(pidFilePath);
+        //createPidFile(pidFilePath);
 }
 
 PRIVATE void createConfigFile(char *filePath)

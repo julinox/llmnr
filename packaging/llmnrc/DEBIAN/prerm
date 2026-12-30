@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+case "$1" in
+    remove|deconfigure)
+        if [ -f /etc/nsswitch.conf ]; then
+            sed -i '/^hosts:/ s/ *llmnr\([[:space:]#]\|$\)/\1/' /etc/nsswitch.conf
+        fi
+        ;;
+esac
+exit 0

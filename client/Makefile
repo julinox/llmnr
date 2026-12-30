@@ -7,7 +7,6 @@
 # Variables                                                         #
 #####################################################################
 
-EXEC := nss
 CC := gcc
 LIB := libnss_llmnr.so.2.1
 SONAME := libnss_llmnr.so.2
@@ -15,8 +14,7 @@ SONAME := libnss_llmnr.so.2
 LIBFLAG := -shared -o
 LFLAGS := -g -Wall -Wextra -o
 CFLAGS := -fPIC -c -g -Wall -Wextra
-
-INSTALLFILE := .install_nss.sh
+.DEFAULT_GOAL := release
 
 #####################################################################
 # Dependency generation variables                                   #
@@ -73,38 +71,18 @@ $(LIB): $(OBJS) $(CACHEC)
 %.d: ;
 -include $(patsubst %,$(DEPENDENCYDIR)/%.d,$(basename $(SRC)))
 
-install:
-	@chmod 755 $(INSTALLFILE)
-	@./$(INSTALLFILE)
-
 #####################################################################
 # Phony rules                                                       #
 #####################################################################
 
-.PHONY: lib clean cleanall dummy
+.PHONY: release build clean
 
-lib: CFLAGS += $(CLIBFLAGS)
-lib: $(LIB)
+release: $(LIB)
+	@rm -f $(OBJS)
+	@rm -rf $(DEPENDENCYDIR)
+
+build: $(LIB)
 
 clean:
-	@rm -f $(OBJS)
-
-cleanall:
-	@rm -f $(OBJS) $(EXEC) $(LIB)
-
-dummy:
-	@$(CC) $(CFLAGS) src/nss_llmnr.c
-	@$(CC) $(CFLAGS) src/nss_llmnr_s1.c
-	@$(CC) $(CFLAGS) src/nss_llmnr_s2.c
-	@$(CC) $(CFLAGS) src/nss_llmnr_s3.c
-	@$(CC) $(CFLAGS) src/nss_llmnr_cache.c
-	@$(CC) $(CFLAGS) src/nss_llmnr_netinterface.c
-	@$(CC) $(CFLAGS) src/nss_llmnr_responses.c
-	@$(CC) $(CFLAGS) src/nss_llmnr_answers.c
-	@$(CC) $(CFLAGS) src/nss_llmnr_strlist.c
-	@$(CC) $(CFLAGS) src/nss_llmnr_utils.c
-	@$(CC) $(CFLAGS) src/nss_llmnr_print.c
-	@$(CC) $(CFLAGS) src/nss_llmnr_packet.c
-	@$(CC) $(CFLAGS) src/nss_llmnr_cacheclean.c
-	@$(CC) $(LIBFLAG) $(LIB) -Wl,-soname,$(SONAME) $(OBJS)
-
+	@rm -f $(OBJS) $(LIB)
+	@rm -rf $(DEPENDENCYDIR)

@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+case "$1" in
+    configure)
+        ldconfig
+        if [ -f /etc/nsswitch.conf ] && \
+           ! sed -n '/^hosts:/{s/#.*//;p;}' /etc/nsswitch.conf | \
+             grep -Eq '([[:space:]]|^)llmnr([[:space:]]|$)'; then
+            sed -i '/^hosts:/ s/\([[:space:]]*#.*\)\?$/ llmnr\1/' /etc/nsswitch.conf
+        fi
+        ;;
+esac
+exit 0

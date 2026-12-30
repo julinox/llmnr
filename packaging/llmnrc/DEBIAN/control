@@ -1,0 +1,9 @@
+Package: llmnrc
+Version: 1.0.0
+Architecture: amd64
+Maintainer: Julio Garroz <jcgr@protonmail.com>
+Section: net
+Priority: optional
+Depends: libc6
+Description: LLMNR NSS module (RFC 4795)
+ Link-Local Multicast Name Resolution client as a glibc NSS module.

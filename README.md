@@ -87,3 +87,7 @@ decides when LLMNR is used. The Debian package appends it at the end:
 ```text
 hosts: files dns llmnr
 ```
+
+## License
+
+GPLv3 — see [LICENSE](LICENSE).

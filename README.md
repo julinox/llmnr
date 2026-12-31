@@ -57,3 +57,33 @@ sudo sed -i '/^hosts:/ s/$/ llmnr/' /etc/nsswitch.conf
 
 The client requires glibc (not available on musl systems such as Alpine).
 Test with `getent hosts <name>`.
+
+## Configuration
+
+### Server: `/etc/llmnr/llmnr.conf`
+
+If the file does not exist, `llmnrd` generates a commented example on
+startup (the directory `/etc/llmnr` must exist).
+
+- `hostname <name>` — extra host name to answer for (repeatable). If
+  omitted, the system hostname (and its FQDN, if a domain name is set) is
+  used.
+- `iface <iface> <ipv4|ipv6|dual>` — interface and address family to
+  listen/send on (repeatable). If omitted, all non-loopback interfaces are
+  used.
+- `mx <preference> <exchange>` — add an `MX` record (repeatable).
+- `txt <text>` — add a `TXT` record (one only).
+- `log_facility`, `log_level`, `log_conflicts`, `log_conflicts_on` —
+  syslog and conflict logging settings.
+
+`A`, `AAAA`, `PTR` and `SOA` records are derived automatically from the
+configured names and interfaces.
+
+### Client: `/etc/nsswitch.conf`
+
+The client has no configuration file: its position in the `hosts:` line
+decides when LLMNR is used. The Debian package appends it at the end:
+
+```text
+hosts: files dns llmnr
+```

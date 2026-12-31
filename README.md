@@ -32,7 +32,7 @@ and adds `llmnr` to the `hosts:` line in `/etc/nsswitch.conf`.
 
 Extract `llmnr-1.0.0-linux-amd64.tar.gz`.
 
-Server (static binary):
+**Server (static binary):**
 
 ```bash
 sudo install -m 755 llmnrd /usr/sbin/llmnrd
@@ -42,7 +42,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now llmnrd
 ```
 
-Client: on Linux, name resolution goes through NSS (Name Service Switch).
+**Client:** on Linux, name resolution goes through NSS (Name Service Switch).
 `getaddrinfo()` and friends read the `hosts:` line of `/etc/nsswitch.conf`
 and ask each listed service in order. The client is a glibc NSS module, so
 adding `llmnr` to that line makes every program resolve names over LLMNR:
